@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="2026년 병오년 새해 부적 뽑기 - 새해 운세를 확인해보세요!">
+    <meta name="keywords" content="새해, 부적, 운세, 2026, 병오년, 말띠">
+    <meta name="author" content="Crystal">
+    <title>🐴 2026 새해 부적 뽑기 🧧</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .container {
+        background: white;
+        border-radius: 30px;
+        padding: 40px;
+        max-width: 500px;
+        width: 100%;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        text-align: center;
+    }
+
+    h1 {
+        color: #d32f2f;
+        margin-bottom: 10px;
+        font-size: 2em;
+    }
+
+    .year {
+        color: #666;
+        font-size: 1.2em;
+        margin-bottom: 30px;
+    }
+
+    .fortune-box {
+        background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+        border-radius: 20px;
+        padding: 30px;
+        margin: 30px 0;
+        min-height: 200px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        border: 3px solid #ff6b6b;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .fortune-box::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 10px,
+            rgba(255,255,255,0.1) 10px,
+            rgba(255,255,255,0.1) 20px
+        );
+        animation: shine 3s linear infinite;
+    }
+
+    @keyframes shine {
+        0% { transform: translate(-50%, -50%) rotate(0deg); }
+        100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .fortune-icon {
+        font-size: 5em;
+        margin-bottom: 20px;
+        animation: float 3s ease-in-out infinite;
+        position: relative;
+        z-index: 1;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+    }
+
+    .fortune-text {
+        font-size: 1.5em;
+        font-weight: bold;
+        color: #d32f2f;
+        margin-bottom: 15px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .fortune-detail {
+        font-size: 1em;
+        color: #333;
+        line-height: 1.6;
+        position: relative;
+        z-index: 1;
+        white-space: pre-line;
+    }
+
+    .draw-btn {
+        background: linear-gradient(135deg, #ff6b6b 0%, #d32f2f 100%);
+        color: white;
+        border: none;
+        padding: 20px 60px;
+        font-size: 1.4em;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: bold;
+        box-shadow: 0 5px 15px rgba(211, 47, 47, 0.3);
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+
+    .draw-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(211, 47, 47, 0.4);
+    }
+
+    .draw-btn:active {
+        transform: translateY(0);
+    }
+
+    .draw-btn.drawing {
+        animation: shake 0.5s;
+        pointer-events: none;
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-10px); }
+        75% { transform: translateX(10px); }
+    }
+
+    .placeholder {
+        color: #999;
+        font-size: 1.2em;
+    }
+
+    .share-btn {
+        background: #4CAF50;
+        color: white;
+        border: none;
+        padding: 15px 40px;
+        font-size: 1.1em;
+        border-radius: 25px;
+        cursor: pointer;
+        margin-top: 15px;
+        transition: all 0.3s;
+        display: none;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+
+    .share-btn:hover {
+        background: #45a049;
+        transform: scale(1.05);
+    }
+
+    .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        background: #ff6b6b;
+        position: absolute;
+        animation: confetti-fall 3s linear forwards;
+    }
+
+    @keyframes confetti-fall {
+        to {
+            transform: translateY(100vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    .footer {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+        color: #999;
+        font-size: 0.9em;
+    }
+
+    .footer p {
+        margin: 5px 0;
+    }
+
+    /* 모바일 반응형 */
+    @media (max-width: 600px) {
+        .container {
+            padding: 30px 20px;
+        }
+
+        h1 {
+            font-size: 1.8em;
+        }
+
+        .year {
+            font-size: 1.1em;
+        }
+
+        .fortune-icon {
+            font-size: 4.5em;
+        }
+
+        .fortune-text {
+            font-size: 1.4em;
+        }
+
+        .fortune-detail {
+            font-size: 1em;
+        }
+
+        .draw-btn {
+            font-size: 1.3em;
+            padding: 18px 50px;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .share-btn {
+            width: 100%;
+            max-width: 300px;
+            padding: 15px 40px;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="container">
+        <h1>🐴 새해 부적 뽑기 🧧</h1>
+        <div class="year">2026년 병오년 (말의 해)</div>
+
+```
+    <div class="fortune-box" id="fortuneBox">
+        <div class="placeholder">
+            🎴<br>
+            부적을 뽑아보세요!
+        </div>
+    </div>
+
+    <button class="draw-btn" id="drawBtn">
+        ✨ 부적 뽑기 ✨
+    </button>
+
+    <button class="share-btn" id="shareBtn">
+        📤 결과 공유하기
+    </button>
+
+    <footer class="footer">
+        <p>Made with ❤️ by Crystal</p>
+        <p>새해 복 많이 받으세요! 🎊</p>
+    </footer>
+</div>
+
+<script>
+    // 부적 데이터
+    const fortunes = [
+        {
+            icon: "🌟",
+            title: "대길(大吉)",
+            detail: "모든 일이 순조롭게 풀립니다.\n하늘의 도움을 받는 한 해가 될 것입니다."
+        },
+        {
+            icon: "💎",
+            title: "길(吉)",
+            detail: "노력하는 만큼 좋은 결과가 있습니다.\n긍정적인 마음가짐이 행운을 부릅니다."
+        },
+        {
+            icon: "🍀",
+            title: "중길(中吉)",
+            detail: "착실하게 나아가면 좋은 일이 생깁니다.\n인내심을 가지고 기다리세요."
+        },
+        {
+            icon: "🌸",
+            title: "소길(小吉)",
+            detail: "작은 행운들이 모여 큰 행복이 됩니다.\n주변 사람들과의 관계를 소중히 하세요."
+        },
+        {
+            icon: "💰",
+            title: "재물운",
+            detail: "금전적 행운이 따르는 한 해입니다.\n투자와 저축의 기회를 잘 잡으세요."
+        },
+        {
+            icon: "❤️",
+            title: "애정운",
+            detail: "사랑과 인연의 기운이 넘칩니다.\n진심을 다하면 좋은 만남이 있을 것입니다."
+        },
+        {
+            icon: "🎓",
+            title: "학업운",
+            detail: "배움과 성장의 해입니다.\n새로운 도전이 좋은 결과를 가져올 것입니다."
+        },
+        {
+            icon: "💼",
+            title: "사업운",
+            detail: "일과 관련하여 좋은 기회가 찾아옵니다.\n과감한 도전이 성공으로 이어집니다."
+        },
+        {
+            icon: "🏥",
+            title: "건강운",
+            detail: "건강한 한 해를 보낼 것입니다.\n규칙적인 생활로 더욱 좋아질 것입니다."
+        },
+        {
+            icon: "🎯",
+            title: "목표달성",
+            detail: "세운 목표를 이룰 수 있는 해입니다.\n포기하지 않고 나아가세요."
+        },
+        {
+            icon: "🌈",
+            title: "희망",
+            detail: "어려움 끝에 기쁨이 찾아옵니다.\n긍정의 에너지가 행운을 부릅니다."
+        },
+        {
+            icon: "⭐",
+            title: "행운",
+            detail: "예상치 못한 행운이 찾아올 것입니다.\n주변을 잘 살펴보세요."
+        }
+    ];
+
+    // 현재 뽑은 부적
+    let currentFortune = null;
+
+    // 부적 뽑기 함수
+    function drawFortune() {
+        const btn = document.getElementById('drawBtn');
+        const box = document.getElementById('fortuneBox');
+        const shareBtn = document.getElementById('shareBtn');
+        
+        btn.classList.add('drawing');
+        
+        // 랜덤 부적 선택
+        currentFortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+        
+        // 0.5초 후 결과 표시
+        setTimeout(() => {
+            box.innerHTML = `
+                <div class="fortune-icon">${currentFortune.icon}</div>
+                <div class="fortune-text">${currentFortune.title}</div>
+                <div class="fortune-detail">${currentFortune.detail}</div>
+            `;
+            
+            btn.classList.remove('drawing');
+            btn.textContent = '🔄 다시 뽑기';
+            shareBtn.style.display = 'inline-block';
+            
+            // 폭죽 효과
+            createConfetti();
+        }, 500);
+    }
+
+    // 폭죽 효과 생성
+    function createConfetti() {
+        const colors = ['#ff6b6b', '#ffd700', '#4CAF50', '#2196F3', '#ff4081'];
+        
+        for (let i = 0; i < 50; i++) {
+            setTimeout(() => {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 3000);
+            }, i * 30);
+        }
+    }
+
+    // 결과 공유하기
+    function shareResult() {
+        if (!currentFortune) return;
+        
+        const text = `🐴 2026년 새해 부적\n\n${currentFortune.icon} ${currentFortune.title}\n${currentFortune.detail}`;
+        
+        // 모바일 Web Share API 지원
+        if (navigator.share) {
+            navigator.share({
+                title: '2026 새해 부적',
+                text: text
+            }).catch(err => console.log('공유 취소'));
+        } else {
+            // 클립보드에 복사
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('부적 내용이 복사되었습니다!');
+                }).catch(() => {
+                    fallbackCopyText(text);
+                });
+            } else {
+                fallbackCopyText(text);
+            }
+        }
+    }
+
+    // 클립보드 복사 대체 함수 (구형 브라우저용)
+    function fallbackCopyText(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        
+        try {
+            document.execCommand('copy');
+            alert('부적 내용이 복사되었습니다!');
+        } catch (err) {
+            alert('복사에 실패했습니다. 수동으로 복사해주세요.');
+        }
+        
+        document.body.removeChild(textarea);
+    }
+
+    // DOM 로드 후 이벤트 리스너 등록
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('drawBtn').addEventListener('click', drawFortune);
+        document.getElementById('shareBtn').addEventListener('click', shareResult);
+    });
+</script>
+```
+
+</body>
+</html>
